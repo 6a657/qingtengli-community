@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E6B4F">
+<title>全部需求 · 青藤里社区互助服务站（示范站点）</title>
+<meta name="description" content="青藤里社区全部待接的邻里需求：帮买菜、代取药、小花园打理、场地维修、搬东西、志愿者报名。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="全部需求 · 青藤里社区互助服务站（示范站点）">
+<meta property="og:description" content="按「什么事」挑一类看看，点开能看到具体时间、地点和需要几个人。">
+<meta property="og:image" content="./assets/og-image.png">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/tokens.css">
+<link rel="stylesheet" href="./assets/app.css">
+</head>
+<body data-page="needs">
+<div class="app" id="page">
+
+  <header class="appbar appbar--title">
+    <a class="btn-back" href="./index.html"><span aria-hidden="true">‹</span>首页</a>
+    <span class="appbar-title">全部需求</span>
+    <span class="badge-demo" data-org-badge>示范站点</span>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <h1 data-n="title"></h1>
+      <p data-n="lead"></p>
+    </section>
+
+    <div class="filterbar">
+      <fieldset>
+        <legend class="sr-only">按需求类型筛选</legend>
+        <div class="filter-scroll" data-n="chips"></div>
+      </fieldset>
+      <div class="filter-row">
+        <span class="result-count" aria-live="polite" data-n="count"></span>
+      </div>
+    </div>
+
+    <section class="list-wrap" aria-labelledby="list-title">
+      <h2 class="sr-only" id="list-title">需求列表</h2>
+      <ul class="card-grid" data-n="grid"></ul>
+      <div class="empty-state" data-n="empty" role="status" hidden>
+        <div class="empty-mark" aria-hidden="true">✦</div>
+        <p class="empty-title" data-n="emptyTitle"></p>
+        <p class="empty-body" data-n="emptyBody"></p>
+        <div class="empty-actions">
+          <button type="button" class="btn btn-secondary" data-n="reset">看全部需求</button>
+          <a class="btn btn-primary" href="./index.html" data-n="emptyHome">回首页看通知</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="post-cta">
+      <h2 data-n="postTitle"></h2>
+      <p data-n="postBody"></p>
+      <a class="btn btn-secondary btn-block" href="./about.html#how-to-post" data-n="postHref"><span data-n="postBtn"></span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true" data-brand-mark>青</span>
+      <span class="footer-name" data-footer-name></span>
+    </div>
+    <p class="footer-note" data-footer-demo></p>
+    <ul class="footer-list">
+      <li><span>地址：</span><span><span data-footer-addr></span>（示意）</span></li>
+      <li><span>值班电话：</span><a href="tel:057188800000" data-tel data-tel-demo>0571-8888 0000（示意）</a></li>
+      <li><span>值班时间：</span><span data-footer-hours></span></li>
+    </ul>
+    <div class="footer-links">
+      <a href="./needs.html">需求列表</a>
+      <a href="./about.html">机构介绍</a>
+      <a href="./contact.html">联系我们</a>
+    </div>
+    <p class="footer-legal" data-footer-legal></p>
+  </footer>
+
+  <nav class="tabbar" aria-label="主导航">
+    <a class="tab" href="./index.html" data-tab="index"><span class="tab-glyph" aria-hidden="true">⌂</span>首页</a>
+    <a class="tab" href="./needs.html" data-tab="needs"><span class="tab-glyph" aria-hidden="true">≡</span>需求</a>
+    <a class="tab" href="./about.html" data-tab="about"><span class="tab-glyph" aria-hidden="true">ⓘ</span>机构</a>
+    <a class="tab" href="./contact.html" data-tab="contact"><span class="tab-glyph" aria-hidden="true">✆</span>联系</a>
+  </nav>
+
+  <noscript>
+    <div class="noscript-box">
+      <strong>你的浏览器关掉了网页脚本，需求列表显示不出来。</strong><br>
+      想帮忙或想求助，直接打电话最快：<br>
+      值班电话：<a href="tel:057188800000">0571-8888 0000</a>（示意号码）<br>
+      值班时间：周一至周五 09:00–11:30 / 周六 14:00–17:00<br>
+      地址：青藤里 3 号楼东侧 1 层服务站（示意）
+    </div>
+  </noscript>
+</div>
+<script src="./content.js"></script>
+<script src="./assets/app.js"></script>
+</body>
+</html>

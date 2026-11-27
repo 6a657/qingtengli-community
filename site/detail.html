@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E6B4F">
+<title>需求详情与报名 · 青藤里社区互助服务站（示范站点）</title>
+<meta name="description" content="需求详情：看清楚做什么、什么时候、在哪、需要几个人，再决定要不要搭把手。报名打值班电话即可，不用注册。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="需求详情与报名 · 青藤里社区互助服务站（示范站点）">
+<meta property="og:description" content="看清楚做什么、什么时候、在哪、需要几个人，再决定要不要搭把手。">
+<meta property="og:image" content="./assets/og-image.png">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/tokens.css">
+<link rel="stylesheet" href="./assets/app.css">
+</head>
+<body data-page="detail">
+<div class="app" id="page">
+
+  <header class="appbar appbar--title">
+    <a class="btn-back" href="./needs.html"><span aria-hidden="true">‹</span>全部需求</a>
+    <span class="appbar-title" data-d="appbarTitle"></span>
+    <span class="badge-demo" data-org-badge>示范站点</span>
+  </header>
+
+  <main>
+    <!-- 占位主图：纯色块 + 文字，绝不引用外链图片，右下角标示意 -->
+    <div class="hero-media art-1" role="img" aria-label="需求占位图">
+      <div class="fill"><span class="media-label" data-d="mediaLabel"></span></div>
+      <span class="media-note">示意图（非真实照片）</span>
+    </div>
+
+    <div class="detail-head">
+      <span class="type-tag" data-d="typeTag"></span>
+      <h1 data-d="title"></h1>
+      <p class="posted-meta" data-d="postedMeta"></p>
+    </div>
+
+    <div class="progress-card">
+      <p class="progress-num"><span data-d="claimedNum">0</span><small data-d="claimedSub"></small></p>
+      <div class="progress-main">
+        <div class="bar" role="img" data-d="barLabel"><span data-d="bar" style="width:0%"></span></div>
+        <p><strong data-d="progressNote"></strong></p>
+        <p class="hint-inline" data-d="countsNote"></p>
+      </div>
+    </div>
+
+    <section class="facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">先把这四件事看清楚</h2>
+      <dl class="fact-list">
+        <div class="fact"><dt>做什么</dt><dd data-d="factWhat"></dd></div>
+        <div class="fact"><dt>什么时候</dt><dd><span class="em" data-d="factWhen"></span></dd></div>
+        <div class="fact"><dt>在哪碰头</dt><dd><span class="em" data-d="factWhere"></span></dd></div>
+        <div class="fact"><dt>需要几人</dt><dd><span class="em" data-d="factWho"></span></dd></div>
+      </dl>
+    </section>
+
+    <section class="block" aria-labelledby="cl-title" data-d="checklistBlock">
+      <h2 class="block-title" id="cl-title">要做的事</h2>
+      <ul class="checklist" data-d="checklist"></ul>
+    </section>
+
+    <section class="block" aria-labelledby="story-title" data-d="storyBlock">
+      <h2 class="block-title" id="story-title">这条需求是怎么来的</h2>
+      <p data-d="story"></p>
+    </section>
+
+    <aside class="tip">
+      <h3 data-d="tipTitle"></h3>
+      <p data-d="tipBody"></p>
+    </aside>
+
+    <!-- 认领区：本站不做在线表单，报名走值班电话（不收集任何个人信息） -->
+    <section class="claim" id="claim-form" data-d="claim" aria-labelledby="claim-title">
+      <h2 id="claim-title" data-d="claimTitle"></h2>
+      <p class="claim-lead" data-d="claimLead"></p>
+      <div class="claim-call">
+        <a class="btn btn-primary btn-block btn-lg" href="tel:057188800000" data-d="claimCall"></a>
+        <span class="claim-phone-note" data-d="claimPhoneNote"></span>
+      </div>
+      <p class="claim-note" data-d="claimNote"></p>
+      <p class="claim-alt"><span data-d="claimAltNote"></span>
+        <a href="./contact.html" data-d="claimAltLink"></a></p>
+    </section>
+
+    <section class="related" aria-labelledby="rel-title" data-d="related">
+      <h2 id="rel-title">这一类的其他需求</h2>
+      <ul class="related-list" data-d="relatedList"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true" data-brand-mark>青</span>
+      <span class="footer-name" data-footer-name></span>
+    </div>
+    <p class="footer-note" data-footer-demo></p>
+    <ul class="footer-list">
+      <li><span>地址：</span><span><span data-footer-addr></span>（示意）</span></li>
+      <li><span>值班电话：</span><a href="tel:057188800000" data-tel data-tel-demo>0571-8888 0000（示意）</a></li>
+      <li><span>值班时间：</span><span data-footer-hours></span></li>
+    </ul>
+    <div class="footer-links">
+      <a href="./needs.html">需求列表</a>
+      <a href="./about.html">机构介绍</a>
+      <a href="./contact.html">联系我们</a>
+    </div>
+    <p class="footer-legal" data-footer-legal></p>
+  </footer>
+
+  <nav class="tabbar" aria-label="主导航">
+    <a class="tab" href="./index.html" data-tab="index"><span class="tab-glyph" aria-hidden="true">⌂</span>首页</a>
+    <a class="tab" href="./needs.html" data-tab="needs"><span class="tab-glyph" aria-hidden="true">≡</span>需求</a>
+    <a class="tab" href="./about.html" data-tab="about"><span class="tab-glyph" aria-hidden="true">ⓘ</span>机构</a>
+    <a class="tab" href="./contact.html" data-tab="contact"><span class="tab-glyph" aria-hidden="true">✆</span>联系</a>
+  </nav>
+
+  <noscript>
+    <div class="noscript-box">
+      <strong>你的浏览器关掉了网页脚本，这条需求的具体内容显示不出来。</strong><br>
+      别白跑一趟，先打个电话问清楚：<br>
+      值班电话：<a href="tel:057188800000">0571-8888 0000</a>（示意号码）<br>
+      值班时间：周一至周五 09:00–11:30 / 周六 14:00–17:00<br>
+      地址：青藤里 3 号楼东侧 1 层服务站（示意）
+    </div>
+  </noscript>
+</div>
+<script src="./content.js"></script>
+<script src="./assets/app.js"></script>
+</body>
+</html>

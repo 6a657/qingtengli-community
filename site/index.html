@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E6B4F">
+<title>青藤里社区互助服务站（示范站点）· 首页</title>
+<meta name="description" content="青藤里社区互助服务站：停水停气通知、邻里帮买菜、小花园打理，居民的互助需求都放在这一页。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="青藤里社区互助服务站（示范站点）">
+<meta property="og:description" content="停水通知 · 邻里帮买菜 · 小花园打理，居民的互助需求都放在这一页。">
+<meta property="og:image" content="./assets/og-image.png">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/tokens.css">
+<link rel="stylesheet" href="./assets/app.css">
+</head>
+<body data-page="index">
+<div class="app" id="page">
+
+  <header class="appbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true" data-brand-mark>青</span>
+      <span class="brand-text">
+        <span class="brand-name" data-org-name>青藤里社区互助服务站</span>
+        <span class="badge-demo" data-org-badge>示范站点</span>
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-eyebrow" data-h="eyebrow"></p>
+      <h1 id="hero-title" data-h="title"></h1>
+      <p class="hero-lead" data-h="lead"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./needs.html" data-h="primaryBtn"></a>
+        <a class="btn btn-secondary" href="./about.html#how-to-post" data-h="secondaryBtn"></a>
+      </div>
+    </section>
+
+    <nav class="section section--flush" aria-labelledby="tag-title">
+      <h2 class="sr-only" id="tag-title">可搭把手的几类事</h2>
+      <ul class="tag-row" data-h="tags"></ul>
+    </nav>
+
+    <section class="section" aria-labelledby="notice-title">
+      <div class="section-head">
+        <h2 class="section-title" id="notice-title" data-h="noticeTitle"></h2>
+        <span class="section-note" data-h="noticeCount"></span>
+      </div>
+      <div data-h="notices"></div>
+    </section>
+
+    <section class="section" aria-labelledby="req-title">
+      <div class="section-head">
+        <h2 class="section-title" id="req-title" data-h="needsTitle"></h2>
+        <span data-h="needsMore"></span>
+      </div>
+      <div data-h="needCards"></div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2 class="section-title" style="font-size:var(--font-size-h4)" data-h="postTitle"></h2>
+        <p style="margin-top:var(--space-2);font-size:var(--font-size-body-sm)" data-h="postBody"></p>
+        <a class="link-more" href="./about.html#how-to-post" data-h="postLink"></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true" data-brand-mark>青</span>
+      <span class="footer-name" data-footer-name></span>
+    </div>
+    <p class="footer-note" data-footer-demo></p>
+    <ul class="footer-list">
+      <li><span>地址：</span><span><span data-footer-addr></span>（示意）</span></li>
+      <li><span>值班电话：</span><a href="tel:057188800000" data-tel data-tel-demo>0571-8888 0000（示意）</a></li>
+      <li><span>值班时间：</span><span data-footer-hours></span></li>
+    </ul>
+    <div class="footer-links">
+      <a href="./needs.html">需求列表</a>
+      <a href="./about.html">机构介绍</a>
+      <a href="./contact.html">联系我们</a>
+    </div>
+    <p class="footer-legal" data-footer-legal></p>
+  </footer>
+
+  <nav class="tabbar" aria-label="主导航">
+    <a class="tab" href="./index.html" data-tab="index"><span class="tab-glyph" aria-hidden="true">⌂</span>首页</a>
+    <a class="tab" href="./needs.html" data-tab="needs"><span class="tab-glyph" aria-hidden="true">≡</span>需求</a>
+    <a class="tab" href="./about.html" data-tab="about"><span class="tab-glyph" aria-hidden="true">ⓘ</span>机构</a>
+    <a class="tab" href="./contact.html" data-tab="contact"><span class="tab-glyph" aria-hidden="true">✆</span>联系</a>
+  </nav>
+
+  <noscript>
+    <div class="noscript-box">
+      <strong>你的浏览器关掉了网页脚本，上面的通知和需求显示不出来。</strong><br>
+      但不影响你找到人：<br>
+      机构：青藤里社区互助服务站（示范站点）<br>
+      值班电话：<a href="tel:057188800000">0571-8888 0000</a>（示意号码）<br>
+      值班时间：周一至周五 09:00–11:30 / 周六 14:00–17:00<br>
+      地址：青藤里 3 号楼东侧 1 层服务站（示意）<br>
+      也可以直接到服务站门口，值班员会把当天的通知念给你听。
+    </div>
+  </noscript>
+</div>
+<script src="./content.js"></script>
+<script src="./assets/app.js"></script>
+</body>
+</html>

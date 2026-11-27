@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E6B4F">
+<title>需求详情与认领 · 青藤里社区互助服务站（示范站点）</title>
+<meta name="description" content="需求详情：帮 4 号楼独居的陈阿姨带一次菜。看清楚做什么、什么时候、在哪、需要几个人，再决定要不要搭把手。">
+<!--
+  ==========================================================================
+  设计交付物 · 需求详情页 + 认领表单 mock（单文件，双击即可打开，无外链依赖）
+  对应规范：design/03-design.md 第 4.3 节「需求详情页模块顺序」
+  说明：表单为静态演示（无提交逻辑），showing 三种字段状态：
+        默认 / 聚焦 / 已填 / 错误 全套样式，dev 照抄外观即可。
+  ==========================================================================
+-->
+<style>
+:root{
+  --color-primary:#1E6B4F; --color-primary-strong:#14503B; --color-primary-soft:#E7F0EB; --color-primary-on:#FFFFFF;
+  --color-accent:#A9500A; --color-accent-strong:#8A3F07; --color-accent-soft:#FBF0E4; --color-accent-on:#FFFFFF;
+  --color-alert:#9B1C10; --color-alert-bg:#FBEAE7; --color-alert-border:#E8B4AC; --color-alert-soft:#F6D9D4;
+  --color-text:#161B18; --color-text-secondary:#4A544E; --color-text-muted:#5F6B64; --color-text-on-dark:#FFFFFF;
+  --color-surface:#FFFFFF; --color-bg:#F6F7F4; --color-bg-alt:#EDF2EE;
+  --color-border:#D8DFDA; --color-border-strong:#78857E;
+  --color-success:#1E6B4F; --color-success-bg:#E7F0EB;
+  --color-warning:#8A3F07; --color-warning-bg:#FBF0E4;
+  --color-danger:#9B1C10; --color-danger-bg:#FBEAE7;
+  --color-art-1:#3F7F63; --color-art-2:#A8C3B3; --color-art-3:#8F5F2E; --color-art-4:#55635B;
+  --font-size-caption:16px; --font-size-body-sm:16px; --font-size-body:17px; --font-size-body-lg:19px;
+  --font-size-h4:18px; --font-size-h3:21px; --font-size-h2:25px; --font-size-h1:30px; --font-size-display:34px;
+  --font-family-base:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif;
+  --font-family-number:"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --font-weight-regular:400; --font-weight-medium:500; --font-weight-semibold:600; --font-weight-bold:700;
+  --font-leading-tight:1.3; --font-leading-normal:1.55; --font-leading-loose:1.75;
+  --font-tracking-tight:-0.01em; --font-tracking-normal:0; --font-tracking-wide:0.02em;
+  --space-0:0; --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
+  --space-6:24px; --space-7:28px; --space-8:32px; --space-10:40px; --space-12:48px; --space-14:56px; --space-16:64px;
+  --radius-xs:6px; --radius-sm:10px; --radius-md:14px; --radius-lg:18px; --radius-xl:24px; --radius-pill:999px;
+  --shadow-sm:0 1px 2px rgba(22,27,24,.06); --shadow-md:0 2px 8px rgba(22,27,24,.08);
+  --shadow-lg:0 8px 24px rgba(22,27,24,.10); --shadow-tab:0 -1px 6px rgba(22,27,24,.07);
+  --size-tap:48px; --size-tap-sm:44px; --size-appbar:64px; --size-tabbar:64px;
+  --size-container:480px; --size-container-sm:420px; --size-icon:22px; --size-thumb-ratio:56.25%;
+  --duration-fast:120ms; --duration-base:200ms; --easing-standard:cubic-bezier(.2,0,.2,1);
+  --z-base:0; --z-sticky:10; --z-tabbar:20; --z-overlay:30;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--color-bg); color:var(--color-text);
+  font-family:var(--font-family-base); font-size:var(--font-size-body);
+  line-height:var(--font-leading-loose); -webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,figure,fieldset,legend{margin:0}
+ul,ol{padding:0; list-style:none}
+fieldset{padding:0; border:0}
+img{max-width:100%; display:block}
+a{color:var(--color-primary); text-decoration:none}
+button{font:inherit; color:inherit}
+input,select,textarea{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--color-primary); outline-offset:2px; border-radius:var(--radius-xs)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.app{max-width:var(--size-container-sm); margin:0 auto; background:var(--color-bg);
+  min-height:100vh; padding-bottom:calc(var(--size-tabbar) + 96px + env(safe-area-inset-bottom,0px))}
+@media (min-width:481px){body{background:#E9EDE9} .app{box-shadow:var(--shadow-lg)}}
+
+/* 顶部栏 */
+.appbar{position:sticky; top:0; z-index:var(--z-sticky);
+  display:flex; align-items:center; gap:var(--space-2);
+  min-height:var(--size-appbar); padding:var(--space-2) var(--space-4);
+  background:rgba(246,247,244,.96); backdrop-filter:saturate(180%) blur(8px);
+  border-bottom:1px solid var(--color-border)}
+.btn-back{display:inline-flex; align-items:center; gap:var(--space-1);
+  min-height:var(--size-tap-sm); min-width:var(--size-tap-sm); padding:0 var(--space-2) 0 0;
+  color:var(--color-text); font-size:var(--font-size-body-sm); font-weight:var(--font-weight-medium)}
+.btn-back:hover{color:var(--color-primary)}
+.appbar-title{flex:1 1 auto; font-size:var(--font-size-body-sm); font-weight:var(--font-weight-semibold);
+  line-height:var(--font-leading-tight); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  color:var(--color-text-muted)}
+.badge-demo{flex:0 0 auto; font-size:var(--font-size-body-sm); font-weight:var(--font-weight-medium);
+  color:var(--color-warning); background:var(--color-warning-bg);
+  border:1px solid #EBD9C2; border-radius:var(--radius-pill); padding:0 var(--space-2); line-height:1.6}
+
+/* 主图（占位色块，无外链） */
+.hero-media{position:relative; width:100%; padding-top:50%; background:var(--color-art-1); overflow:hidden}
+.hero-media .fill{position:absolute; inset:0; display:grid; place-items:center}
+.hero-media .media-label{font-size:var(--font-size-body-sm); font-weight:var(--font-weight-semibold);
+  color:#FFFFFF; background:rgba(22,27,24,.30); padding:var(--space-2) var(--space-4);
+  border-radius:var(--radius-pill); letter-spacing:var(--font-tracking-wide)}
+.hero-media .media-note{position:absolute; left:var(--space-3); bottom:var(--space-3);
+  font-size:var(--font-size-caption); color:#FFFFFF; background:rgba(22,27,24,.42);
+  padding:1px var(--space-2); border-radius:var(--radius-xs)}
+
+/* 标题区 */
+.detail-head{padding:var(--space-5) var(--space-4) var(--space-4); background:var(--color-surface);
+  border-bottom:1px solid var(--color-border)}
+.type-tag{display:inline-flex; align-items:center; gap:6px; font-size:var(--font-size-body-sm);
+  font-weight:var(--font-weight-semibold); color:var(--color-primary-strong);
+  background:var(--color-primary-soft); border-radius:var(--radius-pill);
+  padding:2px var(--space-3)}
+.detail-head h1{margin-top:var(--space-3); font-size:var(--font-size-h2);
+  font-weight:var(--font-weight-bold); line-height:var(--font-leading-tight);
+  letter-spacing:var(--font-tracking-tight)}
+.posted-meta{display:flex; flex-wrap:wrap; gap:var(--space-1) var(--space-2);
+  margin-top:var(--space-3); font-size:var(--font-size-body-sm); color:var(--color-text-muted);
+  font-family:var(--font-family-number)}
+.posted-meta .sep{color:var(--color-border-strong)}
+
+/* 进度卡（已认领 3/5） */
+.progress-card{display:flex; align-items:center; gap:var(--space-4);
+  margin:var(--space-4) var(--space-4) 0; padding:var(--space-4);
+  background:var(--color-surface); border:1px solid var(--color-border);
+  border-radius:var(--radius-md); box-shadow:var(--shadow-sm)}
+.progress-num{flex:0 0 auto; font-family:var(--font-family-number); font-size:var(--font-size-h2);
+  font-weight:var(--font-weight-bold); color:var(--color-primary-strong); line-height:1.1;
+  white-space:nowrap}
+.progress-num small{display:block; font-family:var(--font-family-base); font-size:var(--font-size-caption);
+  font-weight:var(--font-weight-regular); color:var(--color-text-muted); margin-top:2px}
+.progress-main{flex:1 1 auto; min-width:0}
+.bar{height:8px; border-radius:var(--radius-pill); background:var(--color-bg-alt); overflow:hidden}
+.bar span{display:block; height:100%; border-radius:inherit; background:var(--color-primary)}
+.progress-main p{margin-top:var(--space-2); font-size:var(--font-size-body-sm);
+  color:var(--color-text-secondary)}
+.progress-main p strong{color:var(--color-text); font-weight:var(--font-weight-semibold)}
+
+/* 详情四要素 */
+.facts{margin:var(--space-4) var(--space-4) 0; background:var(--color-surface);
+  border:1px solid var(--color-border); border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm); overflow:hidden}
+.facts h2, .block-title{padding:var(--space-4) var(--space-4) var(--space-2);
+  font-size:var(--font-size-h4); font-weight:var(--font-weight-semibold);
+  line-height:var(--font-leading-normal)}
+.fact-list{display:grid}
+.fact{display:grid; grid-template-columns:88px 1fr; gap:var(--space-3);
+  padding:var(--space-3) var(--space-4); border-top:1px solid var(--color-border)}
+.fact dt{font-size:var(--font-size-body-sm); color:var(--color-text-muted);
+  font-weight:var(--font-weight-medium)}
+.fact dd{margin:0; font-size:var(--font-size-body); color:var(--color-text);
+  line-height:var(--font-leading-normal)}
+.fact dd .em{font-weight:var(--font-weight-semibold); color:var(--color-primary-strong)}
+
+/* 需求详情正文 */
+.block{margin:var(--space-4) var(--space-4) 0; padding-bottom:var(--space-4);
+  background:var(--color-surface); border:1px solid var(--color-border);
+  border-radius:var(--radius-lg); box-shadow:var(--shadow-sm)}
+.block p{padding:0 var(--space-4); font-size:var(--font-size-body);
+  line-height:var(--font-leading-loose); color:var(--color-text-secondary)}
+.block p + p{margin-top:var(--space-3)}
+.block p strong{color:var(--color-text); font-weight:var(--font-weight-semibold)}
+.checklist{padding:0 var(--space-4); display:grid; gap:var(--space-2)}
+.checklist li{display:grid; grid-template-columns:22px 1fr; gap:var(--space-2);
+  font-size:var(--font-size-body-sm); color:var(--color-text-secondary); line-height:var(--font-leading-normal)}
+.checklist .box{width:20px; height:20px; margin-top:3px; border-radius:var(--radius-xs);
+  border:2px solid var(--color-border-strong); background:var(--color-surface)}
+
+/* 提示块 */
+.tip{margin:var(--space-4) var(--space-4) 0; padding:var(--space-4);
+  background:var(--color-warning-bg); border:1px solid #EBD9C2; border-radius:var(--radius-md)}
+.tip h3{font-size:var(--font-size-body); font-weight:var(--font-weight-semibold); color:var(--color-warning)}
+.tip p{margin-top:var(--space-2); font-size:var(--font-size-body-sm);
+  color:var(--color-text-secondary); line-height:var(--font-leading-loose)}
+
+/* ================= 认领表单 ================= */
+.claim{margin:var(--space-5) var(--space-4) 0; padding:var(--space-4) var(--space-4) var(--space-5);
+  background:var(--color-surface); border:2px solid var(--color-primary);
+  border-radius:var(--radius-lg); box-shadow:var(--shadow-md); scroll-margin-top:80px}
+.claim h2{font-size:var(--font-size-h2); font-weight:var(--font-weight-bold);
+  line-height:var(--font-leading-tight); letter-spacing:var(--font-tracking-tight)}
+.claim-lead{margin-top:var(--space-2); font-size:var(--font-size-body-sm);
+  color:var(--color-text-secondary); line-height:var(--font-leading-loose)}
+
+.field{margin-top:var(--space-5)}
+.field:first-of-type{margin-top:var(--space-4)}
+.field > label, .field > .label{
+  display:block; font-size:var(--font-size-body); font-weight:var(--font-weight-semibold);
+  color:var(--color-text); margin-bottom:var(--space-2)}
+.req-mark{color:var(--color-danger); font-weight:var(--font-weight-bold)}
+.hint{display:block; margin-top:var(--space-1); font-size:var(--font-size-body-sm);
+  color:var(--color-text-muted); line-height:1.6}
+.input, .textarea, .select{
+  display:block; width:100%; min-height:var(--size-tap);
+  padding:var(--space-3) var(--space-3);
+  background:var(--color-surface); color:var(--color-text);
+  border:2px solid var(--color-border-strong); border-radius:var(--radius-sm);
+  font-size:var(--font-size-body); line-height:1.5;
+  transition:border-color var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard)}
+.input::placeholder,.textarea::placeholder{color:var(--color-text-muted); opacity:1}
+.input:hover,.textarea:hover,.select:hover{border-color:var(--color-primary)}
+.input:focus,.textarea:focus,.select:focus{
+  outline:none; border-color:var(--color-primary);
+  box-shadow:0 0 0 3px rgba(30,107,79,.20)}
+.textarea{min-height:96px; resize:vertical; line-height:var(--font-leading-normal)}
+.select{appearance:none; background-image:none; cursor:pointer}
+.select-wrap{position:relative}
+.select-wrap::after{content:"⌄"; position:absolute; right:var(--space-4); top:50%;
+  transform:translateY(-50%); pointer-events:none; font-size:18px; color:var(--color-text-muted)}
+/* 已填状态 */
+.input[value]:not([value=""]){}
+.is-filled{border-color:var(--color-primary); background:var(--color-primary-soft)}
+/* 错误状态 */
+.field-error .input, .field-error .textarea, .field-error .select{
+  border-color:var(--color-danger); background:var(--color-danger-bg)}
+.field-error .input:focus, .field-error .textarea:focus{
+  box-shadow:0 0 0 3px rgba(155,28,16,.18)}
+.error-msg{display:flex; align-items:flex-start; gap:6px; margin-top:var(--space-2);
+  font-size:var(--font-size-body-sm); font-weight:var(--font-weight-medium); color:var(--color-danger)}
+
+/* 单选组：48px 触达区 + 不小于 22px 的圆形选中标记 */
+.radio-group{display:grid; gap:var(--space-2)}
+.radio-item{display:flex; align-items:center; gap:var(--space-3);
+  min-height:var(--size-tap); padding:0 var(--space-3);
+  background:var(--color-surface); border:2px solid var(--color-border-strong);
+  border-radius:var(--radius-sm); font-size:var(--font-size-body); cursor:pointer}
+.radio-item:hover{border-color:var(--color-primary); background:var(--color-primary-soft)}
+.radio-item input{appearance:none; flex:0 0 auto; width:22px; height:22px; margin:0;
+  border:2px solid var(--color-border-strong); border-radius:50%; background:var(--color-surface)}
+.radio-item input:checked{border-color:var(--color-primary); background:var(--color-primary);
+  box-shadow:inset 0 0 0 4px var(--color-surface)}
+.radio-item input:focus-visible{outline:3px solid var(--color-primary); outline-offset:2px}
+.radio-item:has(input:checked){border-color:var(--color-primary); background:var(--color-primary-soft);
+  font-weight:var(--font-weight-semibold)}
+.radio-item small{display:block; font-size:var(--font-size-body-sm); color:var(--color-text-muted);
+  font-weight:var(--font-weight-regular); line-height:1.5}
+
+/* 勾选确认 */
+.check-item{display:grid; grid-template-columns:24px 1fr; gap:var(--space-3);
+  align-items:start; padding:var(--space-3); min-height:var(--size-tap);
+  background:var(--color-bg-alt); border-radius:var(--radius-sm);
+  font-size:var(--font-size-body-sm); color:var(--color-text-secondary);
+  line-height:var(--font-leading-normal)}
+.check-item input{appearance:none; width:24px; height:24px; margin:0;
+  border:2px solid var(--color-border-strong); border-radius:var(--radius-xs);
+  background:var(--color-surface); position:relative; cursor:pointer}
+.check-item input:checked{border-color:var(--color-primary); background:var(--color-primary)}
+.check-item input:checked::after{content:"✓"; position:absolute; inset:0;
+  display:grid; place-items:center; color:#FFFFFF; font-size:16px; font-weight:var(--font-weight-bold)}
+.check-item input:focus-visible{outline:3px solid var(--color-primary); outline-offset:2px}
+
+/* 按钮 */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2);
+  min-height:var(--size-tap); padding:0 var(--space-5); border-radius:var(--radius-sm);
+  border:2px solid transparent; font-size:var(--font-size-body);
+  font-weight:var(--font-weight-semibold); cursor:pointer;
+  transition:background var(--duration-fast) var(--easing-standard)}
+.btn-primary{background:var(--color-primary); color:var(--color-primary-on); box-shadow:var(--shadow-sm)}
+.btn-primary:hover{background:var(--color-primary-strong)}
+.btn-secondary{background:var(--color-surface); color:var(--color-primary); border-color:var(--color-primary)}
+.btn-secondary:hover{background:var(--color-primary-soft)}
+.btn-block{width:100%}
+.btn-lg{min-height:56px; font-size:var(--font-size-body-lg)}
+.btn[disabled]{background:var(--color-bg-alt); color:var(--color-text-muted);
+  border-color:var(--color-border); box-shadow:none; cursor:not-allowed}
+.claim-submit{margin-top:var(--space-5)}
+.submit-note{margin-top:var(--space-3); font-size:var(--font-size-body-sm);
+  color:var(--color-text-muted); line-height:var(--font-leading-normal); text-align:center}
+
+/* 成功反馈（静态演示：默认隐藏，此 mock 里作为「提交后」状态展示在页尾） */
+.success-card{margin:var(--space-5) var(--space-4) 0; padding:var(--space-5);
+  background:var(--color-success-bg); border:1px solid #C4DCCF;
+  border-radius:var(--radius-lg); text-align:left}
+.success-mark{width:44px; height:44px; border-radius:50%; background:var(--color-primary);
+  color:#FFFFFF; display:grid; place-items:center; font-size:24px; font-weight:var(--font-weight-bold)}
+.success-card h2{margin-top:var(--space-3); font-size:var(--font-size-h3);
+  font-weight:var(--font-weight-bold); color:var(--color-primary-strong)}
+.success-card p{margin-top:var(--space-2); font-size:var(--font-size-body-sm);
+  color:var(--color-text-secondary); line-height:var(--font-leading-loose)}
+.success-steps{margin-top:var(--space-3); display:grid; gap:var(--space-2)}
+.success-steps li{font-size:var(--font-size-body-sm); color:var(--color-text-secondary);
+  display:grid; grid-template-columns:20px 1fr; gap:var(--space-2)}
+.success-steps .n{font-family:var(--font-family-number); font-weight:var(--font-weight-bold);
+  color:var(--color-primary)}
+.success-card .btn{margin-top:var(--space-4)}
+
+/* 相关需求 */
+.related{margin:var(--space-5) var(--space-4) 0}
+.related h2{font-size:var(--font-size-h3); font-weight:var(--font-weight-bold);
+  line-height:var(--font-leading-tight); margin-bottom:var(--space-3)}
+.related-list{display:grid; gap:var(--space-2)}
+.mini-card{display:grid; grid-template-columns:64px 1fr; gap:var(--space-3); align-items:center;
+  padding:var(--space-3); background:var(--color-surface);
+  border:1px solid var(--color-border); border-radius:var(--radius-md); color:inherit;
+  box-shadow:var(--shadow-sm)}
+.mini-card:hover{box-shadow:var(--shadow-md)}
+.mini-thumb{width:64px; height:64px; border-radius:var(--radius-sm); display:grid; place-items:center;
+  color:#FFFFFF; font-size:var(--font-size-caption); font-weight:var(--font-weight-semibold);
+  letter-spacing:var(--font-tracking-wide); background:var(--color-art-3)}
+.mini-thumb.is-2{background:var(--color-art-4); color:#FFFFFF}
+.mini-title{font-size:var(--font-size-body-sm); font-weight:var(--font-weight-semibold);
+  line-height:var(--font-leading-normal); color:var(--color-text)}
+.mini-meta{margin-top:2px; font-size:var(--font-size-body-sm); color:var(--color-text-muted)}
+
+/* 状态示例区（仅 mock 用，标注清楚，避免 dev 误当正式内容） */
+.state-demo{margin:var(--space-5) var(--space-4) 0; padding:var(--space-4);
+  background:var(--color-bg-alt); border:1px dashed var(--color-border-strong);
+  border-radius:var(--radius-md)}
+.state-demo-title{font-size:var(--font-size-body-sm); font-weight:var(--font-weight-bold);
+  color:var(--color-warning)}
+.state-demo-note{margin:var(--space-2) 0 var(--space-3); font-size:var(--font-size-body-sm);
+  color:var(--color-text-secondary); line-height:var(--font-leading-normal)}
+
+/* 页脚 + 底部导航 */
+.site-footer{margin-top:var(--space-8); padding:var(--space-6) var(--space-4) var(--space-8);
+  background:var(--color-primary-strong); color:var(--color-text-on-dark)}
+.footer-name{font-size:var(--font-size-body); font-weight:var(--font-weight-semibold)}
+.footer-note{margin-top:var(--space-2); font-size:var(--font-size-body-sm);
+  line-height:var(--font-leading-loose); color:#D6E4DC}
+.footer-list{margin-top:var(--space-4); display:grid; gap:var(--space-1)}
+.footer-list li{font-size:var(--font-size-body-sm); color:#D6E4DC; display:flex; gap:var(--space-2); flex-wrap:wrap}
+.footer-list a{color:#FFFFFF; text-decoration:underline; text-underline-offset:3px;
+  display:inline-flex; align-items:center; min-height:var(--size-tap-sm)}
+.footer-legal{margin-top:var(--space-4); padding-top:var(--space-4);
+  border-top:1px solid rgba(255,255,255,.22); font-size:var(--font-size-caption); color:#C6D8CF}
+
+.tabbar{position:fixed; left:50%; bottom:0; transform:translateX(-50%); width:100%;
+  max-width:var(--size-container-sm); z-index:var(--z-tabbar);
+  display:grid; grid-template-columns:repeat(4,1fr); background:var(--color-surface);
+  border-top:1px solid var(--color-border); box-shadow:var(--shadow-tab);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+.tab{min-height:var(--size-tabbar); padding:var(--space-2) var(--space-1);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  color:var(--color-text-muted); font-size:var(--font-size-body-sm);
+  font-weight:var(--font-weight-medium); line-height:1.25}
+.tab-glyph{font-size:var(--size-icon); line-height:1; font-weight:var(--font-weight-bold)}
+.tab[aria-current="page"]{color:var(--color-primary); font-weight:var(--font-weight-bold)}
+.tab:hover{background:var(--color-bg-alt); color:var(--color-primary)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ 模块 1：顶部栏（返回 + 所属分类 + 示范站点角标） ============ -->
+  <header class="appbar">
+    <a class="btn-back" href="mock-list.html"><span aria-hidden="true">‹</span>全部需求</a>
+    <span class="appbar-title">帮买菜 / 代取药</span>
+    <span class="badge-demo">示范站点</span>
+  </header>
+
+  <main>
+    <!-- ============ 模块 2：占位主图（纯色块 + 文字替代，标注示意） ============ -->
+    <div class="hero-media" role="img" aria-label="需求占位图：绿色色块，代表帮买菜这件事">
+      <div class="fill"><span class="media-label">帮买菜 · 4 号楼</span></div>
+      <span class="media-note">示意图（非真实照片）</span>
+    </div>
+
+    <!-- ============ 模块 3：标题与发布信息 ============ -->
+    <div class="detail-head">
+      <span class="type-tag">帮买菜 / 代取药</span>
+      <h1>帮 4 号楼独居的陈阿姨带一次菜</h1>
+      <p class="posted-meta">
+        <span>11 月 27 日 08:10 发布</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>值班员 王姐 整理</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>已有 1 人认领</span>
+      </p>
+    </div>
+
+    <!-- ============ 模块 4：认领进度（已认领 / 共需） ============ -->
+    <div class="progress-card">
+      <p class="progress-num">1<small>已认领 / 需 2 人</small></p>
+      <div class="progress-main">
+        <div class="bar" role="img" aria-label="已认领 1 人，共需 2 人，进度一半"><span style="width:50%"></span></div>
+        <p><strong>还差 1 人</strong> · 今天 17:00 前完成即可</p>
+      </div>
+    </div>
+
+    <!-- ============ 模块 5：四要素（做什么 / 什么时候 / 在哪 / 需要几人） ============ -->
+    <section class="facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">先把这四件事看清楚</h2>
+      <dl class="fact-list">
+        <div class="fact">
+          <dt>做什么</dt>
+          <dd>按清单买一次菜，送到门口即可，不用进门、不用聊天。</dd>
+        </div>
+        <div class="fact">
+          <dt>什么时候</dt>
+          <dd><span class="em">今天 17:00 前</span>（菜送到即可；陈阿姨午后在家）</dd>
+        </div>
+        <div class="fact">
+          <dt>在哪碰头</dt>
+          <dd><span class="em">4 号楼 2 单元 101</span>，小区东门进去第二栋</dd>
+        </div>
+        <div class="fact">
+          <dt>需要几人</dt>
+          <dd><span class="em">2 人</span>（已认领 1 人，还差 1 人；两人分担约 30 元）</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============ 模块 6：具体要买什么（清单） ============ -->
+    <section class="block" aria-labelledby="list-detail-title">
+      <h2 class="block-title" id="list-detail-title">要买的东西</h2>
+      <ul class="checklist">
+        <li><span class="box" aria-hidden="true"></span><span>青菜 1 把、西红柿 4 个</span></li>
+        <li><span class="box" aria-hidden="true"></span><span>鸡蛋 10 个（要新鲜日期）</span></li>
+        <li><span class="box" aria-hidden="true"></span><span>无糖酸奶 2 盒（陈阿姨血糖高，别买含糖的）</span></li>
+        <li><span class="box" aria-hidden="true"></span><span>盐 1 袋（小袋就够）</span></li>
+      </ul>
+      <p style="margin-top:var(--space-4)">
+        附近菜场：出小区东门右转 200 米「青藤菜场」，早上 06:00 开到晚上 19:00。
+        小票留着，回来在群里报个数，费用由陈阿姨的女儿月底一起结。
+      </p>
+    </section>
+
+    <!-- ============ 模块 7：为什么需要帮忙（背景，克制、不卖惨） ============ -->
+    <section class="block" aria-labelledby="why-title">
+      <h2 class="block-title" id="why-title">这条需求是怎么来的</h2>
+      <p>
+        陈阿姨 78 岁，一个人住 4 号楼 2 单元。腿脚还行，但下楼走一趟菜场要歇两回。
+        女儿在外地，平时靠打电话。这周家里的菜吃完了，她跟楼下邻居提了一句，邻居转告了值班员。
+      </p>
+      <p>
+        值班员上门问清楚「要买什么、什么时候要、能不能等人送」，整理成这条帖子。
+        <strong>陈阿姨本人不需要用手机，也不用进群</strong>。
+      </p>
+    </section>
+
+    <!-- ============ 模块 8：搭把手须知（安全与边界） ============ -->
+    <aside class="tip">
+      <h3>搭把手之前，请留意</h3>
+      <p>
+        不用垫钱，费用事后由家属结算；不进门、不留宿，把菜放门口敲门说一声就好。
+        如果当天临时有事去不了，请提前打值班电话 0571-8888 0000 说一声，我们另找人，别让老人空等。
+      </p>
+    </aside>
+
+    <!-- ============ 模块 9：认领表单（本页核心） ============ -->
+    <section class="claim" id="claim-form" aria-labelledby="claim-title">
+      <h2 id="claim-title">我来搭把手</h2>
+      <p class="claim-lead">
+        填姓名、电话，选个方便的时间，勾一下确认就能提交，不用注册。值班员会在当天 18:00 前打电话跟你确认一次。
+      </p>
+      <form novalidate>
+
+        <!-- 姓名：默认态 -->
+        <div class="field">
+          <label for="f-name">怎么称呼你 <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">（必填）</span></label>
+          <input class="input" type="text" id="f-name" name="name" placeholder="例如：李建国"
+                 autocomplete="name" required aria-describedby="h-name">
+          <span class="hint" id="h-name">写楼号也行，例如「3 号楼 李师傅」，方便值班员找到你。</span>
+        </div>
+
+        <!-- 手机号：错误态演示（少一位） -->
+        <div class="field field-error">
+          <label for="f-phone">联系电话 <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">（必填）</span></label>
+          <input class="input" type="tel" id="f-phone" name="phone" value="138 0000 000"
+                 inputmode="numeric" autocomplete="tel" required
+                 aria-invalid="true" aria-describedby="e-phone">
+          <p class="error-msg" id="e-phone">
+            <span aria-hidden="true">⚠</span>
+            <span>这个号码少了一位，请补全 11 位手机号，或改成座机号（如 0571-8888 0000）。</span>
+          </p>
+        </div>
+
+        <!-- 时间段：需要选择的单选组 -->
+        <div class="field">
+          <span class="label" id="l-slot">你哪个时间段方便 <span class="req-mark" aria-hidden="true">*</span></span>
+          <div class="radio-group" role="radiogroup" aria-labelledby="l-slot">
+            <label class="radio-item">
+              <input type="radio" name="slot" value="afternoon" checked>
+              <span>今天 15:00–17:00<small>和陈阿姨说的时间对得上</small></span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="slot" value="evening">
+              <span>今天 17:00–19:00<small>菜场 19:00 关门，还来得及</small></span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="slot" value="other">
+              <span>这两个时间都不行<small>值班员会打电话跟你另约</small></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 留言：已填态演示 -->
+        <div class="field">
+          <label for="f-note">想补充的话（可不填）</label>
+          <input class="input is-filled" type="text" id="f-note" name="note"
+                 value="我下午三点下班，顺路，可以带上" aria-describedby="h-note">
+          <span class="hint" id="h-note">最多 60 个字。要买什么写在上面，这里只补充你方便的时间。</span>
+        </div>
+
+        <!-- 花费预估：下拉（选填） -->
+        <div class="field">
+          <label for="f-count">这次大约要花多少钱（可不填）</label>
+          <div class="select-wrap">
+            <select class="select" id="f-count" name="count" aria-describedby="h-count">
+              <option>说不准，按小票实际结</option>
+              <option>30 元以内</option>
+              <option>30–60 元</option>
+            </select>
+          </div>
+          <span class="hint" id="h-count">不用你先垫钱，费用由陈阿姨的女儿月底统一结。</span>
+        </div>
+
+        <!-- 隐私与确认 -->
+        <div class="field">
+          <label class="check-item" for="f-agree">
+            <input type="checkbox" id="f-agree" name="agree" aria-describedby="h-agree">
+            <span>我知道值班员会用上面的电话联系我，也同意在帮忙完成后由值班员记录这次服务时长。</span>
+          </label>
+          <span class="hint" id="h-agree">不同意也没关系，可以直接打值班电话报名。</span>
+        </div>
+
+        <div class="claim-submit">
+          <button type="submit" class="btn btn-primary btn-block btn-lg">提交认领</button>
+          <p class="submit-note">
+            提交后会看到一条「已收到」的确认，不会跳走。
+            临时去不了，请打 <a href="tel:057188800000">0571-8888 0000</a>。
+          </p>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- ===== 状态示例区：仅供 dev 对齐样式，真实站点不渲染这一段（规范见 03-design.md 5.7） ===== -->
+    <div class="state-demo">
+      <p class="state-demo-title">设计状态示例 · 真实站点不渲染本块</p>
+      <p class="state-demo-note">按钮「禁用态」只在需求已满员时出现，用于对齐样式，不要接进认领流程。</p>
+      <button type="button" class="btn btn-block" disabled aria-disabled="true">
+        已满员（需 2 人，已认领 2 人）
+      </button>
+    </div>
+
+    <!-- ============ 模块 10：提交成功反馈（提交成功后在原地出现，此处静态展示该状态） ============ -->
+    <section class="success-card" aria-labelledby="ok-title">
+      <p class="state-demo-title" style="margin-bottom:var(--space-3)">设计状态示例 · 提交成功后的样子</p>
+      <div class="success-mark" aria-hidden="true">✓</div>
+      <h2 id="ok-title">已收到，等你 15:00 前后到</h2>
+      <p>
+        值班员王姐会在今天 14:00 前打 138 0000 0000 跟你确认一次。
+        这条需求现在显示「已认领 2/2」，其他邻居不会再重复报名。
+      </p>
+      <ul class="success-steps">
+        <li><span class="n" aria-hidden="true">1</span><span>按清单买好，留着小票。</span></li>
+        <li><span class="n" aria-hidden="true">2</span><span>送到 4 号楼 2 单元 101，放门口敲门说一声。</span></li>
+        <li><span class="n" aria-hidden="true">3</span><span>这次帮忙会由值班员记进服务时长本子，年底可以核对。</span></li>
+      </ul>
+      <a class="btn btn-secondary btn-block" href="mock-list.html">看看还有什么能帮的</a>
+    </section>
+
+    <!-- ============ 模块 11：同类需求（最多 3 条） ============ -->
+    <section class="related" aria-labelledby="rel-title">
+      <h2 id="rel-title">这一类的其他需求</h2>
+      <ul class="related-list">
+        <li>
+          <a class="mini-card" href="mock-detail.html">
+            <span class="mini-thumb" aria-hidden="true">代取药</span>
+            <span>
+              <span class="mini-title">陪 5 号楼张伯去社区医院取降压药</span>
+              <span class="mini-meta">5 号楼 · 明天 09:30 · 还差 1 人</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="mini-card" href="mock-detail.html">
+            <span class="mini-thumb is-2" aria-hidden="true">搬东西</span>
+            <span>
+              <span class="mini-title">帮 7 号楼刘奶奶把两袋米搬上 3 楼</span>
+              <span class="mini-meta">7 号楼 · 今天 19:00 前 · 还差 1 人</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ============ 模块 12：页脚 ============ -->
+  <footer class="site-footer">
+    <p class="footer-name">青藤里社区互助服务站（示范站点）</p>
+    <p class="footer-note">本站为示范站点，用于演示社区互助入口的形态；页面中的通知、需求与联系方式均为示意内容。</p>
+    <ul class="footer-list">
+      <li><span>地址：</span><span>青藤里 3 号楼东侧 1 层服务站（示意）</span></li>
+      <li><span>值班电话：</span><a href="tel:057188800000">0571-8888 0000（示意）</a></li>
+      <li><span>值班时间：</span><span>周一至周五 09:00–11:30 / 周六 14:00–17:00</span></li>
+    </ul>
+    <p class="footer-legal">© 2025 青藤里社区互助服务站（示范站点）· 内容由值班员人工确认后发布</p>
+  </footer>
+
+  <!-- ============ 模块 13：底部固定导航 ============ -->
+  <nav class="tabbar" aria-label="主导航">
+    <a class="tab" href="mock.html"><span class="tab-glyph" aria-hidden="true">⌂</span>首页</a>
+    <a class="tab" href="mock-list.html"><span class="tab-glyph" aria-hidden="true">≡</span>需求</a>
+    <a class="tab" href="about.html"><span class="tab-glyph" aria-hidden="true">ⓘ</span>机构</a>
+    <a class="tab" href="contact.html"><span class="tab-glyph" aria-hidden="true">✆</span>联系</a>
+  </nav>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# robots.txt —— 允许抓取，指向 sitemap
+# 站点上线后把 www.example.org 换成真实域名
+User-agent: *
+Allow: /
+
+Sitemap: https://www.example.org/sitemap.xml

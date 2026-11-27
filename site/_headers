@@ -1,0 +1,12 @@
+# site/_headers —— 保证改内容后 1–2 分钟生效，不被 CDN 缓存咬住
+/content.js
+  Cache-Control: no-cache
+
+/*.html
+  Cache-Control: no-cache
+
+/assets/app.css
+  Cache-Control: no-cache
+
+/assets/app.js
+  Cache-Control: no-cache
