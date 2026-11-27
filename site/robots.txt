@@ -1,6 +1,6 @@
 # robots.txt —— 允许抓取，指向 sitemap
-# 站点上线后把 www.example.org 换成真实域名
+# 真实域名：https://6a657.github.io/qingtengli-community/
 User-agent: *
 Allow: /
 
-Sitemap: https://www.example.org/sitemap.xml
+Sitemap: https://6a657.github.io/qingtengli-community/sitemap.xml
